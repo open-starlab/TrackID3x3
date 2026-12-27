@@ -91,7 +91,7 @@ matplotlib==3.10.3
 matplotlib-inline==0.1.7
 mccabe==0.7.0
 mdurl==0.1.2
-mlflow==3.1.0
+mlflow==3.18.0
 mlflow-skinny==3.1.0
 mmcv==1.5.0
 mmengine==0.10.7
