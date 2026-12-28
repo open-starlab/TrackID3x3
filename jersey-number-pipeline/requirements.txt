@@ -46,7 +46,7 @@ frozenlist==1.7.0
 fsspec==2025.5.1
 fvcore==0.1.5.post20221221
 gitdb==4.0.12
-GitPython==3.1.44
+GitPython==3.2.1
 google-auth==2.40.3
 gpytorch==1.12
 graphene==3.4.3
@@ -142,12 +142,12 @@ portalocker==3.2.0
 poseval @ git+https://github.com/svenkreiss/poseval.git@3128c5cbcf90946e5164ff438ad651e113e64613
 prompt_toolkit==3.0.51
 propcache==0.3.2
-protobuf==4.25.9
+protobuf==5.29.6
 ptyprocess==0.7.0
 pure_eval==0.2.3
 py==1.11.0
 pyarrow==20.0.0
-pyasn1==0.6.1
+pyasn1==0.6.5
 pyasn1_modules==0.4.2
 pycodestyle==2.14.0
 pydantic==2.11.7
