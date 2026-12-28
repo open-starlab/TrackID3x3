@@ -60,7 +60,7 @@ frozenlist==1.7.0
     #   aiohttp
     #   aiosignal
     #   ray
-fsspec==2025.5.1
+fsspec==2026.6.0
     # via
     #   huggingface-hub
     #   pytorch-lightning
@@ -154,7 +154,7 @@ narwhals==1.43.1
     # via plotly
 networkx==3.4.2
     # via scikit-image
-nltk==3.9.1
+nltk==3.10.4
     # via -r requirements/core.in
 numpy==1.26.4
     # via
@@ -262,7 +262,7 @@ pyyaml==6.0.2
     #   ray
     #   timm
     #   yacs
-ray==1.13.0
+ray==2.57.0
     # via -r requirements/tune.in
 referencing==0.36.2
     # via
@@ -390,5 +390,5 @@ yarl==1.20.1
     # via aiohttp
 
 # The following packages are considered to be unsafe in a requirements file:
-setuptools==80.9.0
+setuptools==84.1.0
     # via lightning-utilities
