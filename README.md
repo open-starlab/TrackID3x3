@@ -46,12 +46,61 @@ cd TrackID3x3
 
 **Step 2: Setup of each sub-project**
 
-*Recommendation: Create a Python 3.10 virtual environment for each sub-project and install the necessary libraries.*
-- CAMELTrack: Please install libraries according to corresponding README.
-- jersey-number-pipeline: Install the [Outdoor inference dependencies](jersey-number-pipeline/requirements.txt) and follow the [model setup instructions](jersey-number-pipeline/README.md). The paper uses PARSeq and LegibilityClassifier weights trained on hockey data.
-- BoT-SORT: Please download the YOLOX weights from the [ByteTrack repository](https://github.com/FoundationVision/ByteTrack) and place them in the pretrained directory (the paper reports results using the bytetrack_x_mot17.pth.tar).
+*Recommendation: Create a separate Python 3.10 virtual environment for each sub-project.*
 
-For optional PARSeq hyperparameter tuning, use a separate environment with the [tuning dependencies](jersey-number-pipeline/str/parseq/requirements/tune.txt). Ray 1.13 requires older versions of Click and Protobuf than the inference environment supports.
+- CAMELTrack: Please install the required libraries according to the corresponding README.
+- jersey-number-pipeline: Follow the Outdoor inference instructions below.
+- BoT-SORT: Please download the YOLOX weights from the [ByteTrack repository](https://github.com/FoundationVision/ByteTrack) and place them in the pretrained directory (the paper reports results using `bytetrack_x_mot17.pth.tar`).
+
+#### Outdoor jersey number recognition
+
+Install the [inference dependencies](jersey-number-pipeline/requirements.txt) from the repository root. The following procedure was tested on Linux with Python 3.10 and pip 23.0.1. Newer versions of pip may fail to build `chumpy`.
+
+```bash
+python3.10 -m venv .venv-jersey
+source .venv-jersey/bin/activate
+python -m pip install pip==23.0.1
+python -m pip install -r jersey-number-pipeline/requirements.txt
+python -m pip check
+```
+
+Follow the [model setup instructions](jersey-number-pipeline/README.md) to download the pretrained weights. The experiments reported in the paper used PARSeq and LegibilityClassifier weights trained on hockey data.
+
+**Compatibility with centroids-reid**
+
+When using the upstream version of `centroids-reid`, apply the following change to `modelling/bases.py` for compatibility with PyTorch Lightning 1.9.5.
+
+```diff
+-        self.hparams = AttributeDict(hparams)
+-        self.save_hyperparameters(self.hparams)
++        self.save_hyperparameters(AttributeDict(hparams))
+```
+
+#### Optional: PARSeq hyperparameter tuning
+
+Hyperparameter tuning is not required for inference.
+
+Use a separate Python 3.10 environment because Ray 1.13 requires older versions of Click and Protobuf than the inference environment supports. The [tuning dependencies](jersey-number-pipeline/str/parseq/requirements/tune.txt) must be installed together with the core and training dependencies.
+
+For GPU-based tuning, run the following commands from the repository root in a fresh shell:
+
+```bash
+python3.10 -m venv .venv-parseq-tune
+source .venv-parseq-tune/bin/activate
+python -m pip install pip==23.0.1
+
+cd jersey-number-pipeline/str/parseq
+
+# Switch from the CPU build of PyTorch 1.13.1 to the CUDA 11.7 build.
+sed 's|cpu|cu117|' requirements/core.txt > requirements/core.cu117.txt
+
+python -m pip install \
+    -r requirements/core.cu117.txt \
+    -r requirements/train.txt \
+    -r requirements/tune.txt
+
+python -m pip check
+```
 
 #### Reproducing earlier runs
 
