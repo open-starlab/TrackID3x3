@@ -48,6 +48,13 @@ cd TrackID3x3
 
 *Recommendation: Create a separate Python 3.10 virtual environment for each sub-project.*
 
+> [!WARNING]
+> Some dependencies are pinned to older versions for reproducibility
+> and may contain known security vulnerabilities.
+> Use only trusted datasets and pretrained models.
+> On shared systems, use private cache directories and restrict
+> access to Ray services to trusted users.
+
 - CAMELTrack: Please install the required libraries according to the corresponding README.
 - jersey-number-pipeline: Follow the Outdoor inference instructions below.
 - BoT-SORT: Please download the YOLOX weights from the [ByteTrack repository](https://github.com/FoundationVision/ByteTrack) and place them in the pretrained directory (the paper reports results using `bytetrack_x_mot17.pth.tar`).
