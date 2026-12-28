@@ -1,5 +1,3 @@
--c ${CONSTRAINTS}
-
 torch >=1.10.0, <2.0.0
 torchvision >=0.11.0, <0.15.0
 timm >=0.6.5
