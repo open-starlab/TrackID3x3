@@ -19,7 +19,7 @@ cachetools==5.5.2
 certifi==2025.6.15
 charset-normalizer==3.4.2
 chumpy==0.70
-click==8.0.4
+click==8.1.8
 cloudpickle==3.1.1
 colorama==0.4.6
 coloredlogs==15.0.1
@@ -91,8 +91,8 @@ matplotlib==3.10.3
 matplotlib-inline==0.1.7
 mccabe==0.7.0
 mdurl==0.1.2
-mlflow==3.1.0
-mlflow-skinny==3.1.0
+mlflow==3.18.0
+mlflow-skinny==3.18.0
 mmcv==1.5.0
 mmengine==0.10.7
 motmetrics==1.4.0
@@ -104,7 +104,7 @@ munkres==1.1.4
 mypy_extensions==1.1.0
 narwhals==1.43.1
 networkx==3.4.2
-nltk==3.9.1
+nltk==3.10.4
 numpy==1.26.4
 nvidia-cublas-cu12==12.4.5.8
 nvidia-cuda-cupti-cu12==12.4.127
@@ -142,7 +142,7 @@ portalocker==3.2.0
 poseval @ git+https://github.com/svenkreiss/poseval.git@3128c5cbcf90946e5164ff438ad651e113e64613
 prompt_toolkit==3.0.51
 propcache==0.3.2
-protobuf==3.20.3
+protobuf==4.25.9
 ptyprocess==0.7.0
 pure_eval==0.2.3
 py==1.11.0
@@ -168,7 +168,6 @@ python-dateutil==2.9.0.post0
 pytorch-lightning==1.9.5
 pytz==2025.2
 PyYAML==6.0.2
-ray==1.13.0
 referencing==0.36.2
 regex==2024.11.6
 requests==2.32.4
@@ -179,6 +178,7 @@ safetensors==0.5.3
 scikit-image==0.25.2
 scikit-learn==1.7.0
 scipy==1.15.3
+setuptools==81.0.0
 shapely==2.1.1
 simsimd==6.4.9
 six==1.17.0
@@ -186,7 +186,7 @@ smmap==5.0.2
 smplx==0.1.28
 sniffio==1.3.1
 SQLAlchemy==2.0.41
-sqlparse==0.5.3
+sqlparse==0.6.1
 stack-data==0.6.3
 starlette==0.46.2
 stringzilla==3.12.5

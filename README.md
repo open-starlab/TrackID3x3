@@ -39,7 +39,7 @@ This repository incorporates the following three external projects with modifica
 **Step 1: Clone this repository**
 
 ```bash
-git clone https://github.com/your_username/TrackID3x3.git
+git clone https://github.com/open-starlab/TrackID3x3.git
 cd TrackID3x3
 ```
 
@@ -48,10 +48,16 @@ cd TrackID3x3
 
 *Recommendation: Create a Python 3.10 virtual environment for each sub-project and install the necessary libraries.*
 - CAMELTrack: Please install libraries according to corresponding README.
-- jersey-number-pipeline: Please install jersey-number-pipeline/requirement.txt and follow the instructions in the corresponding README to download the model weights (in the paper, the PARSeq and LegibilityClassifier weights were trained in Hockey)
+- jersey-number-pipeline: Install the [Outdoor inference dependencies](jersey-number-pipeline/requirements.txt) and follow the [model setup instructions](jersey-number-pipeline/README.md). The paper uses PARSeq and LegibilityClassifier weights trained on hockey data.
 - BoT-SORT: Please download the YOLOX weights from the [ByteTrack repository](https://github.com/FoundationVision/ByteTrack) and place them in the pretrained directory (the paper reports results using the bytetrack_x_mot17.pth.tar).
 
+For optional PARSeq hyperparameter tuning, use a separate environment with the [tuning dependencies](jersey-number-pipeline/str/parseq/requirements/tune.txt). Ray 1.13 requires older versions of Click and Protobuf than the inference environment supports.
 
+#### Reproducing earlier runs
+
+The [previous source](https://github.com/open-starlab/TrackID3x3/tree/9822a3dde59fc80fbb5eaacd443e79e8b059d94e) and [dependency list](https://github.com/open-starlab/TrackID3x3/blob/9822a3dde59fc80fbb5eaacd443e79e8b059d94e/jersey-number-pipeline/requirements.txt) are preserved at `9822a3dd`. To inspect that revision alongside the current code, run `git worktree add --detach ../TrackID3x3-9822a3dd 9822a3dde59fc80fbb5eaacd443e79e8b059d94e` from the repository root.
+
+The previous list contains conflicting pins and packages with known vulnerabilities. It does not verify the exact environment used for the paper. For historical comparisons, use an isolated environment with trusted inputs, the original weights and the same dataset split. Record the resolved package versions and CUDA version with your results.
 
 ### Execution 
 - CAMELTrack:
